@@ -1,4 +1,4 @@
-# RanFeng Android Sdk——接入文档 V2.1.0.3
+# RanFeng Android Sdk——接入文档 V2.2.0.1
 
 
 ## 1. 概述
@@ -93,7 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.1.0.3', ext: 'aar')
+    implementation(name: 'RanFengSDK-2.2.0.1', ext: 'aar')
 }
 ```
 
@@ -390,7 +390,7 @@ com.ranfeng.adranfengsdk.ad.bean.SplashAdInfo
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
-| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞价队列的二价价格（ecpm），单位：分）。|
+| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞赢价格（ecpm），单位：分）。|
 | sendLossNotice(int price, @BidLossNotice int reason) | 竞败上报。参数说明：price（回传竞赢价格（ecpm），单位：分）、reason（竞败原因）。|
 | getBidPrice() | 获取竞价价格（ecpm），单位：分。|
 | getBidFloor() | 获取底价（ecpm），单位：分。|
@@ -567,7 +567,7 @@ com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
-| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞价队列的二价价格（ecpm），单位：分）。|
+| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞赢价格（ecpm），单位：分）。|
 | sendLossNotice(int price, @BidLossNotice int reason) | 竞败上报。参数说明：price（回传竞赢价格（ecpm），单位：分）、reason（竞败原因）。|
 | getBidPrice() | 获取竞价价格（ecpm），单位：分。|
 | getBidFloor() | 获取底价（ecpm），单位：分。|
@@ -724,7 +724,7 @@ com.ranfeng.adranfengsdk.ad.bean.NativeExpressAdInfo
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
-| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞价队列的二价价格（ecpm），单位：分）。|
+| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞赢价格（ecpm），单位：分）。|
 | sendLossNotice(int price, @BidLossNotice int reason) | 竞败上报。参数说明：price（回传竞赢价格（ecpm），单位：分）、reason（竞败原因）。|
 | getBidPrice() | 获取竞价价格（ecpm），单位：分。|
 | getBidFloor() | 获取底价（ecpm），单位：分。|
@@ -840,7 +840,7 @@ com.ranfeng.adranfengsdk.ad.bean.InterstitialAdInfo
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
-| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞价队列的二价价格（ecpm），单位：分）。|
+| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞赢价格（ecpm），单位：分）。|
 | sendLossNotice(int price, @BidLossNotice int reason) | 竞败上报。参数说明：price（回传竞赢价格（ecpm），单位：分）、reason（竞败原因）。|
 | getBidPrice() | 获取竞价价格（ecpm），单位：分。|
 | getBidFloor() | 获取底价（ecpm），单位：分。|
@@ -948,7 +948,7 @@ com.ranfeng.adranfengsdk.ad.bean.RewardAdInfo
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
-| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞价队列的二价价格（ecpm），单位：分）。|
+| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞赢价格（ecpm），单位：分）。|
 | sendLossNotice(int price, @BidLossNotice int reason) | 竞败上报。参数说明：price（回传竞赢价格（ecpm），单位：分）、reason（竞败原因）。|
 | getBidPrice() | 获取竞价价格（ecpm），单位：分。|
 | getBidFloor() | 获取底价（ecpm），单位：分。|

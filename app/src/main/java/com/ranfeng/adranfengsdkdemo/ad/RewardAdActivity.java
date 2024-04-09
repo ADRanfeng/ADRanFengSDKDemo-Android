@@ -177,7 +177,7 @@ public class RewardAdActivity extends AppCompatActivity {
         if (rewardAdInfo != null) {
             ToastUtil.toast("广告竞赢上报");
             /**
-             * 媒体回传二价ecpm，竞价成功后，必须在展示前回传递
+             * 媒体回传竞胜ecpm，必须在展示前回传递
              *
              * price 竞赢价格（分）
              */
