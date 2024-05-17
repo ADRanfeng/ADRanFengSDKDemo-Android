@@ -1,4 +1,4 @@
-# RanFeng Android Sdk——接入文档 V2.2.0.1
+# RanFeng Android Sdk——接入文档 V2.2.1.1
 
 
 ## 1. 概述
@@ -93,7 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.2.0.1', ext: 'aar')
+    implementation(name: 'RanFengSDK-2.2.1.1', ext: 'aar')
 }
 ```
 
@@ -367,6 +367,7 @@ com.ranfeng.adranfengsdk.ad.SplashAd
 | setCountDownTime(long countDownTime) | 设置倒计时跳过时长。参数说明：countDownTime（[3000ms~5000ms]，默认5000ms）。|
 | setListener(SplashAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | setSensorDisable(boolean isSensorDisable) | 是否禁用传感器。参数说明：isSensorDisable（true：禁用，false：启用，默认false）。|
+| setMute(boolean isMute) | 视频静音设置。参数说明：isMute（true：静音、false：不静音，默认：true）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | release() | 释放广告。|
 
