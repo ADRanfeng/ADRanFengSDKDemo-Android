@@ -5,11 +5,8 @@
 
     <!-- 广告必须的权限，允许网络访问 -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- 广告必须的权限，允许安装未知来源权限（如下载类广告下载完成后唤起安卓） -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <!-- 广告必须的权限，地理位置权限，获取位置信息，用于广告投放。精准广告投放及反作弊 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-
     <!-- 广告可选权限，提升广告填充，允许应用检测网络状态，SDK 会根据网络状态选择是否发送数据 -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- 广告可选权限，提升广告填充，允许应用获取 MAC 地址。广告投放及广告监测归因、反作弊 -->
