@@ -3,6 +3,7 @@ package com.ranfeng.adranfengsdkdemo.ad;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -14,7 +15,6 @@ import com.ranfeng.adranfengsdk.ad.RewardAd;
 import com.ranfeng.adranfengsdk.ad.bean.RewardAdInfo;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.RewardAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
 import com.ranfeng.adranfengsdkdemo.utils.ToastUtil;
@@ -117,42 +117,42 @@ public class RewardAdActivity extends AppCompatActivity {
                 }
                 ToastUtil.toast("广告获取");
                 rewardAdInfo = adInfo;
-                LogUtil.d(DemoConstant.TAG,"onAdReceive");
+                Log.d(DemoConstant.TAG,"onAdReceive");
             }
 
             @Override
             public void onAdReward(RewardAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdReward");
+                Log.d(DemoConstant.TAG,"onAdReward");
             }
 
             @Override
             public void onAdExpose(RewardAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdExpose");
+                Log.d(DemoConstant.TAG,"onAdExpose");
             }
 
             @Override
             public void onAdClick(RewardAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdClick");
+                Log.d(DemoConstant.TAG,"onAdClick");
             }
 
             @Override
             public void onAdClose(RewardAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdClose");
+                Log.d(DemoConstant.TAG,"onAdClose");
             }
 
             @Override
             public void onVideoCompleted(RewardAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onVideoCompleted");
+                Log.d(DemoConstant.TAG,"onVideoCompleted");
             }
 
             @Override
             public void onVideoSkip(RewardAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onVideoSkip");
+                Log.d(DemoConstant.TAG,"onVideoSkip");
             }
 
             @Override
             public void onVideoError(RewardAdInfo adInfo, String msg) {
-                LogUtil.d(DemoConstant.TAG,"onVideoError");
+                Log.d(DemoConstant.TAG,"onVideoError");
             }
 
             @Override
@@ -162,7 +162,7 @@ public class RewardAdActivity extends AppCompatActivity {
                 } else {
                     ((TextView)findViewById(R.id.btnLoadNormalAd)).setText("获取广告，获取广告失败");
                 }
-                LogUtil.d(DemoConstant.TAG,"onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG,"onAdFailed error : " + error.toString());
             }
         });
         rewardAd.loadAd(adPosition);

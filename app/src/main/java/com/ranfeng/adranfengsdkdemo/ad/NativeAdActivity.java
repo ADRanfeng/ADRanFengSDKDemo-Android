@@ -5,12 +5,12 @@ import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 
 import com.ranfeng.adranfengsdk.ad.NativeAd;
 import com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.NativeAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.adapter.BaseNativeAdAdapter;
 import com.ranfeng.adranfengsdkdemo.adapter.NativeAdAdapter;
@@ -55,15 +55,15 @@ public class NativeAdActivity extends AppCompatActivity implements OnRefreshLoad
 
             @Override
             public void onRenderFailed(NativeAdInfo nativeAdInfo, Error error) {
-                LogUtil.d(DemoConstant.TAG, "onRenderFailed");
-                LogUtil.d(DemoConstant.TAG, "onRenderFailed " + nativeAdInfo.toString());
+                Log.d(DemoConstant.TAG, "onRenderFailed");
+                Log.d(DemoConstant.TAG, "onRenderFailed " + nativeAdInfo.toString());
             }
 
             @Override
             public void onAdReceive(List<NativeAdInfo> adInfos) {
-                LogUtil.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
+                Log.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
                 for (int i = 0; i < adInfos.size(); i++) {
-                    LogUtil.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
+                    Log.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
                     int index = i * 5;
                     NativeAdInfo nativeAdInfo = adInfos.get(i);
                     if (index >= tempDataList.size()) {
@@ -79,23 +79,23 @@ public class NativeAdActivity extends AppCompatActivity implements OnRefreshLoad
 
             @Override
             public void onAdExpose(NativeAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
             }
 
             @Override
             public void onAdClick(NativeAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
             }
 
             @Override
             public void onAdClose(NativeAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
                 nativeAdAdapter.removeData(adInfo);
             }
 
             @Override
             public void onAdFailed(Error error) {
-                LogUtil.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
                 nativeAdAdapter.addData(tempDataList);
                 refreshLayout.finish(refreshType, false, false);
             }

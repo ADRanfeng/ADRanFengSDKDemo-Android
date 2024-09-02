@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.support.constraint.ConstraintLayout;
 import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -17,10 +18,9 @@ import com.ranfeng.adranfengsdk.ad.NativeAd;
 import com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.NativeAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
-import com.ranfeng.adranfengsdk.utils.ViewUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
+import com.ranfeng.adranfengsdkdemo.utils.MyViewUtil;
 import com.ranfeng.adranfengsdkdemo.utils.ToastUtil;
 
 import java.util.List;
@@ -87,10 +87,10 @@ public class NativeBidAdActivity extends AppCompatActivity {
         nativeAd.setListener(new NativeAdListener() {
             @Override
             public void onAdReceive(List<NativeAdInfo> adInfos) {
-                LogUtil.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
+                Log.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
 
                 for (int i = 0; i < adInfos.size(); i++) {
-                    LogUtil.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
+                    Log.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
                 }
 
                 if (adInfos != null && adInfos.size() > 0) {
@@ -101,17 +101,17 @@ public class NativeBidAdActivity extends AppCompatActivity {
 
             @Override
             public void onAdExpose(NativeAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
             }
 
             @Override
             public void onAdClick(NativeAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
             }
 
             @Override
             public void onAdClose(NativeAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
                 if (adInfo != null) {
                     adInfo.release();
                 }
@@ -120,14 +120,14 @@ public class NativeBidAdActivity extends AppCompatActivity {
 
             @Override
             public void onRenderFailed(NativeAdInfo adInfo, Error error) {
-                LogUtil.d(DemoConstant.TAG, "onRenderFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onRenderFailed error : " + error.toString());
                 rlAdContainer.setVisibility(View.GONE);
             }
 
             @Override
             public void onAdFailed(Error error) {
                 ((TextView) findViewById(R.id.btnLoadAd)).setText("1.获取广告，获取广告失败");
-                LogUtil.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
             }
         });
         nativeAd.loadAd(DemoConstant.NATIVE_BID_ID);
@@ -156,14 +156,14 @@ public class NativeBidAdActivity extends AppCompatActivity {
             rlAdContainer.setVisibility(View.VISIBLE);
             if (nativeAdInfo.isVideo()) {
                 View videoView = nativeAdInfo.getMediaView(flMaterialContainer);
-                ViewUtil.addAdViewToAdContainer(flMaterialContainer, videoView);
+                MyViewUtil.addAdViewToAdContainer(flMaterialContainer, videoView);
             } else {
                 ImageView imageView = new ImageView(flMaterialContainer.getContext());
                 ViewGroup.LayoutParams imageViewLayoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
                 ADRanFengSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 imageView.setLayoutParams(imageViewLayoutParams);
-                ViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);
+                MyViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);
             }
             if (tvTitle != null) {
                 tvTitle.setText(nativeAdInfo.getTitle());

@@ -3,6 +3,7 @@ package com.ranfeng.adranfengsdkdemo.ad;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -14,7 +15,6 @@ import com.ranfeng.adranfengsdk.ad.InterstitialAd;
 import com.ranfeng.adranfengsdk.ad.bean.InterstitialAdInfo;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.InterstitialAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
 import com.ranfeng.adranfengsdkdemo.utils.ToastUtil;
@@ -115,42 +115,42 @@ public class InterstitialAdActivity extends AppCompatActivity {
                     ((TextView)findViewById(R.id.btnLoadNormalAd)).setText("获取广告");
                 }
                 interstitialAdInfo = adInfo;
-                LogUtil.d(DemoConstant.TAG,"onAdReceive");
+                Log.d(DemoConstant.TAG,"onAdReceive");
             }
 
             @Override
             public void onAdExpose(InterstitialAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdExpose");
+                Log.d(DemoConstant.TAG,"onAdExpose");
             }
 
             @Override
             public void onAdClick(InterstitialAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdClick");
+                Log.d(DemoConstant.TAG,"onAdClick");
             }
 
             @Override
             public void onAdClose(InterstitialAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdClose");
+                Log.d(DemoConstant.TAG,"onAdClose");
             }
 
             @Override
             public void onVideoStart(InterstitialAdInfo interstitialAdInfo) {
-                LogUtil.d(DemoConstant.TAG,"onVideoStart");
+                Log.d(DemoConstant.TAG,"onVideoStart");
             }
 
             @Override
             public void onVideoFinish(InterstitialAdInfo interstitialAdInfo) {
-                LogUtil.d(DemoConstant.TAG,"onVideoFinish");
+                Log.d(DemoConstant.TAG,"onVideoFinish");
             }
 
             @Override
             public void onVideoPause(InterstitialAdInfo interstitialAdInfo) {
-                LogUtil.d(DemoConstant.TAG,"onVideoPause");
+                Log.d(DemoConstant.TAG,"onVideoPause");
             }
 
             @Override
             public void onVideoError(InterstitialAdInfo interstitialAdInfo) {
-                LogUtil.d(DemoConstant.TAG,"onVideoError");
+                Log.d(DemoConstant.TAG,"onVideoError");
             }
 
             @Override
@@ -160,7 +160,7 @@ public class InterstitialAdActivity extends AppCompatActivity {
                 } else {
                     ((TextView)findViewById(R.id.btnLoadNormalAd)).setText("获取广告，获取广告失败");
                 }
-                LogUtil.d(DemoConstant.TAG,"onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG,"onAdFailed error : " + error.toString());
             }
         });
         interstitialAd.loadAd(adPosition);

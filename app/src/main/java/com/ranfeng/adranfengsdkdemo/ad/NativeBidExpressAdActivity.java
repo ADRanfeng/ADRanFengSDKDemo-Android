@@ -3,6 +3,7 @@ package com.ranfeng.adranfengsdkdemo.ad;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -14,10 +15,9 @@ import com.ranfeng.adranfengsdk.ad.bean.NativeExpressAdInfo;
 import com.ranfeng.adranfengsdk.ad.entity.AdSize;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.NativeExpressAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
-import com.ranfeng.adranfengsdk.utils.ViewUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
+import com.ranfeng.adranfengsdkdemo.utils.MyViewUtil;
 import com.ranfeng.adranfengsdkdemo.utils.ToastUtil;
 
 import java.util.List;
@@ -77,10 +77,10 @@ public class NativeBidExpressAdActivity extends AppCompatActivity {
         nativeExpressAd.setListener(new NativeExpressAdListener() {
             @Override
             public void onAdReceive(List<NativeExpressAdInfo> adInfos) {
-                LogUtil.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
+                Log.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
 
                 for (int i = 0; i < adInfos.size(); i++) {
-                    LogUtil.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
+                    Log.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
                 }
 
                 if (adInfos != null && adInfos.size() > 0) {
@@ -91,17 +91,17 @@ public class NativeBidExpressAdActivity extends AppCompatActivity {
 
             @Override
             public void onAdExpose(NativeExpressAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
             }
 
             @Override
             public void onAdClick(NativeExpressAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
             }
 
             @Override
             public void onAdClose(NativeExpressAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
                 if (adInfo != null) {
                     adInfo.release();
                 }
@@ -110,14 +110,14 @@ public class NativeBidExpressAdActivity extends AppCompatActivity {
 
             @Override
             public void onRenderFailed(NativeExpressAdInfo adInfo, Error error) {
-                LogUtil.d(DemoConstant.TAG, "onRenderFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onRenderFailed error : " + error.toString());
                 flContainer.setVisibility(View.GONE);
             }
 
             @Override
             public void onAdFailed(Error error) {
                 ((TextView)findViewById(R.id.btnLoadAd)).setText("1.获取广告，获取广告失败");
-                LogUtil.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
             }
         });
         nativeExpressAd.loadAd(DemoConstant.NATIVE_BID_EXPRESS_ID);
@@ -145,7 +145,7 @@ public class NativeBidExpressAdActivity extends AppCompatActivity {
             flContainer.setVisibility(View.VISIBLE);
             ToastUtil.toast("广告展示");
             View nativeView = nativeExpressAdInfo.getNativeExpressAdView();
-            ViewUtil.addAdViewToAdContainer(flContainer, nativeView);
+            MyViewUtil.addAdViewToAdContainer(flContainer, nativeView);
             nativeExpressAdInfo.render();
         }
     }

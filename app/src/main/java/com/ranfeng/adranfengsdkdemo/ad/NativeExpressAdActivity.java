@@ -5,13 +5,13 @@ import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 
 import com.ranfeng.adranfengsdk.ad.NativeExpressAd;
 import com.ranfeng.adranfengsdk.ad.bean.NativeExpressAdInfo;
 import com.ranfeng.adranfengsdk.ad.entity.AdSize;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.NativeExpressAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.adapter.BaseNativeAdAdapter;
 import com.ranfeng.adranfengsdkdemo.adapter.NativeExpressAdAdapter;
@@ -55,15 +55,15 @@ public class NativeExpressAdActivity extends AppCompatActivity implements OnRefr
         nativeExpressAd.setListener(new NativeExpressAdListener() {
             @Override
             public void onRenderFailed(NativeExpressAdInfo adInfo, Error error) {
-                LogUtil.d(DemoConstant.TAG, "onRenderFailed");
-                LogUtil.d(DemoConstant.TAG, "onRenderFailed " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onRenderFailed");
+                Log.d(DemoConstant.TAG, "onRenderFailed " + adInfo.toString());
             }
 
             @Override
             public void onAdReceive(List<NativeExpressAdInfo> adInfos) {
-                LogUtil.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
+                Log.d(DemoConstant.TAG, "onAdReceive size:" + adInfos.size());
                 for (int i = 0; i < adInfos.size(); i++) {
-                    LogUtil.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
+                    Log.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
                     int index = i * 5;
                     NativeExpressAdInfo nativeAdInfo = adInfos.get(i);
                     if (index >= tempDataList.size()) {
@@ -78,26 +78,26 @@ public class NativeExpressAdActivity extends AppCompatActivity implements OnRefr
 
             @Override
             public void onAdExpose(NativeExpressAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdExpose");
-                LogUtil.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdExpose");
+                Log.d(DemoConstant.TAG, "onAdExpose " + adInfo.toString());
             }
 
             @Override
             public void onAdClick(NativeExpressAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClick");
-                LogUtil.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClick");
+                Log.d(DemoConstant.TAG, "onAdClick " + adInfo.toString());
             }
 
             @Override
             public void onAdClose(NativeExpressAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG, "onAdClose");
-                LogUtil.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
+                Log.d(DemoConstant.TAG, "onAdClose");
+                Log.d(DemoConstant.TAG, "onAdClose " + adInfo.toString());
                 nativeAdAdapter.removeData(adInfo);
             }
 
             @Override
             public void onAdFailed(Error error) {
-                LogUtil.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
                 nativeAdAdapter.addData(tempDataList);
                 refreshLayout.finish(refreshType, false, false);
             }

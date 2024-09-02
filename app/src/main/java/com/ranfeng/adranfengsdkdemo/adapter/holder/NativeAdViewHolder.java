@@ -3,6 +3,7 @@ package com.ranfeng.adranfengsdkdemo.adapter.holder;
 import android.support.annotation.NonNull;
 import android.support.constraint.ConstraintLayout;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,10 +15,9 @@ import com.ranfeng.adranfengsdk.ADRanFengSDK;
 import com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo;
 import com.ranfeng.adranfengsdk.ad.listener.NativeVideoAdListener;
 import com.ranfeng.adranfengsdk.ad.model.INativeVideoAd;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
-import com.ranfeng.adranfengsdk.utils.ViewUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
+import com.ranfeng.adranfengsdkdemo.utils.MyViewUtil;
 
 /**
  * 信息流自渲染广告ViewHolder
@@ -48,7 +48,7 @@ public class NativeAdViewHolder extends RecyclerView.ViewHolder {
                 // 获取视频视图控件
                 View videoView = nativeAdInfo.getMediaView(flMaterialContainer);
                 // 添加进布局
-                ViewUtil.addAdViewToAdContainer(flMaterialContainer, videoView);
+                MyViewUtil.addAdViewToAdContainer(flMaterialContainer, videoView);
             } else {
                 ImageView imageView = new ImageView(flMaterialContainer.getContext());
                 ViewGroup.LayoutParams imageViewLayoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -56,7 +56,7 @@ public class NativeAdViewHolder extends RecyclerView.ViewHolder {
                 ADRanFengSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 imageView.setLayoutParams(imageViewLayoutParams);
-                ViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);
+                MyViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);
             }
             if (tvTitle != null) {
                 // 设置标题
@@ -78,22 +78,22 @@ public class NativeAdViewHolder extends RecyclerView.ViewHolder {
             nativeAdInfo.setVideoListener(new NativeVideoAdListener() {
                 @Override
                 public void onVideoStart(INativeVideoAd nativeVideoAd) {
-                    LogUtil.d(DemoConstant.TAG, "onVideoStart");
+                    Log.d(DemoConstant.TAG, "onVideoStart");
                 }
 
                 @Override
                 public void onVideoFinish(INativeVideoAd nativeVideoAd) {
-                    LogUtil.d(DemoConstant.TAG, "onVideoFinish");
+                    Log.d(DemoConstant.TAG, "onVideoFinish");
                 }
 
                 @Override
                 public void onVideoPause(INativeVideoAd nativeVideoAd) {
-                    LogUtil.d(DemoConstant.TAG, "onVideoPause");
+                    Log.d(DemoConstant.TAG, "onVideoPause");
                 }
 
                 @Override
                 public void onVideoError(INativeVideoAd nativeVideoAd) {
-                    LogUtil.d(DemoConstant.TAG, "onVideoError");
+                    Log.d(DemoConstant.TAG, "onVideoError");
                 }
             });
         }

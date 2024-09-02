@@ -1,4 +1,4 @@
-# RanFeng Android Sdk——接入文档 V2.2.1.2
+# RanFeng Android Sdk——接入文档 V2.2.5.1
 
 
 ## 1. 概述
@@ -93,7 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.2.1.2', ext: 'aar')
+    implementation(name: 'RanFengSDK-2.2.5.1', ext: 'aar')
 }
 ```
 
@@ -582,8 +582,29 @@ com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo
 | getImageUrls() | 广告图片组。|
 | getAdSource() | 广告来源。|
 | getAdTarget() | 广告标识，当getAdSource()不为空时，该字段将返回“广告”|
+| getAppInfo() | 获取六要素信息，返回AppInfo对象 |
 | registerCloseView(View ivClose) | 注册视图关闭事件。|
 | registerView(ViewGroup viewGroup, View... views) | 注册视图曝光和点击事件。参数说明：viewGroup（曝光检测视图）、views（广告可被点击视图）。|
+
+com.ranfeng.adranfengsdk.ad.bean.AppInfo
+
+| 方法名         | 介绍 |
+| ------------ | ---- |
+| getName() | 应用名。|
+| getDeveloper() | 开发者名。|
+| getVersion() | 版本号。|
+| getIconUrl() | 应用图标。|
+| getPermissionsUrl() | 权限地址。|
+| getPermissionsInfo() | 权限详情。|
+| getPrivacyUrl() | 隐私地址。|
+| getDescriptionUrl() | 功能地址。|
+
+| 方法名         | 介绍 |
+| ------------ | ---- |
+| sendWinNotice(int price) | 竞赢上报，竞价广告位必须在展示前上报。<br>参数说明：price（回传竞赢价格（ecpm），单位：分）。|
+| sendLossNotice(int price, @BidLossNotice int reason) | 竞败上报。参数说明：price（回传竞赢价格（ecpm），单位：分）、reason（竞败原因）。|
+| getBidPrice() | 获取竞价价格（ecpm），单位：分。|
+| getBidFloor() | 获取底价（ecpm），单位：分。|
 
 **NativeVideoAdListener**
 
@@ -1020,52 +1041,13 @@ rewardAd.loadAd(String posId);
 
 具体的接入代码和流程，请参考Demo
 
-## 7. 广告竞价
 
-然峰开屏、信息流、插屏、激励视频支持广告竞价功能，可以参考demo进行对接
-
-以开屏广告为例：
-
-1.在每次loadAd时，都会在onAdReceive回调中会返回splashAdInfo广告对象，广告对象中会存放广告素材和价格信息
-
-```java
-// 获取广告价格（分）
-splashAdInfo.getBidPrice();
-```
-
-2.获取到价格后可参与比价，比价成功后请先调用竞赢上报，否则广告将无法使用
-```java
-/**
- * 媒体回传竞价胜利的ecpm，竞价成功后，必须在展示前回传递
- * price 竞赢价格（分）
- */
-splashAdInfo.sendWinNotice(int price);
-```
-
-3.如果失败，或其他情况，请调用竞败上报
-
-```java
-/**
- * price 三方竞赢价格（分）
- * msg 失败原因 LOW_PRICE竞价失败、OTHER其他
- */
-splashAdInfo.sendLossNotice(int price, BidLossNotice bidLossNotice);
-```
-
-4.展示广告
-
-```java
-View view = splashAdInfo.getSplashAdView();
-flContainer.addView(view);
-splashAdInfo.render();
-```
-
-## 8. 常见问题和错误调试
+## 7. 常见问题和错误调试
 
 > [常见问题和错误调试及错误码](https://github.com/ADRanfeng/ADRanFengSDKDemo-Android/blob/master/ErrorCode/ErrorCode.md)
 
 
-## 9.商务合作
+## 8.商务合作
 
 邮箱 : business@ssdmobile.cn
 

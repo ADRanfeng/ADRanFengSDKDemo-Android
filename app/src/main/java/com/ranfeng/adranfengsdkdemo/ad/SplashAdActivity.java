@@ -3,6 +3,7 @@ package com.ranfeng.adranfengsdkdemo.ad;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -16,7 +17,6 @@ import com.ranfeng.adranfengsdk.ad.SplashAd;
 import com.ranfeng.adranfengsdk.ad.bean.SplashAdInfo;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.ad.listener.SplashAdListener;
-import com.ranfeng.adranfengsdk.utils.LogUtil;
 import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
 import com.ranfeng.adranfengsdkdemo.utils.ToastUtil;
@@ -122,7 +122,7 @@ public class SplashAdActivity extends AppCompatActivity {
         splashAd.setListener(new SplashAdListener() {
             @Override
             public void onAdTick(long millisUntilFinished) {
-                LogUtil.d(DemoConstant.TAG,"onADTick millisUntilFinished:" + millisUntilFinished);
+                Log.d(DemoConstant.TAG,"onADTick millisUntilFinished:" + millisUntilFinished);
                 tvSkip.setText(millisUntilFinished + "/跳过");
             }
 
@@ -135,27 +135,27 @@ public class SplashAdActivity extends AppCompatActivity {
                     ((TextView)findViewById(R.id.btnLoadNormalAd)).setText("获取广告");
                 }
                 splashAdInfo = adInfo;
-                LogUtil.d(DemoConstant.TAG,"onAdReceive");
+                Log.d(DemoConstant.TAG,"onAdReceive");
             }
 
             @Override
             public void onAdExpose(SplashAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdExpose");
+                Log.d(DemoConstant.TAG,"onAdExpose");
             }
 
             @Override
             public void onAdClick(SplashAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdClick");
+                Log.d(DemoConstant.TAG,"onAdClick");
             }
 
             @Override
             public void onAdSkip(SplashAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onADSkip");
+                Log.d(DemoConstant.TAG,"onADSkip");
             }
 
             @Override
             public void onAdClose(SplashAdInfo adInfo) {
-                LogUtil.d(DemoConstant.TAG,"onAdClose");
+                Log.d(DemoConstant.TAG,"onAdClose");
                 toMain();
             }
 
@@ -166,7 +166,7 @@ public class SplashAdActivity extends AppCompatActivity {
                 } else {
                     ((TextView)findViewById(R.id.btnLoadNormalAd)).setText("获取广告，获取广告失败");
                 }
-                LogUtil.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
+                Log.d(DemoConstant.TAG, "onAdFailed error : " + error.toString());
                 toMain();
             }
         });
