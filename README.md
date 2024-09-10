@@ -1,4 +1,4 @@
-# RanFeng Android Sdk——接入文档 V2.2.5.2
+# RanFeng Android Sdk——接入文档 V2.2.5.4
 
 
 ## 1. 概述
@@ -93,7 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.2.5.2', ext: 'aar')
+    implementation(name: 'RanFengSDK-2.2.5.4', ext: 'aar')
 }
 ```
 
@@ -368,6 +368,7 @@ com.ranfeng.adranfengsdk.ad.SplashAd
 | setListener(SplashAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | setSensorDisable(boolean isSensorDisable) | 是否禁用传感器。参数说明：isSensorDisable（true：禁用，false：启用，默认false）。|
 | setMute(boolean isMute) | 视频静音设置。参数说明：isMute（true：静音、false：不静音，默认：true）。|
+| setExtData(String extData) | 扩展参数。参数说明：extData（可选扩展参数，使用请联系开发者）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | release() | 释放广告。|
 
@@ -466,6 +467,7 @@ com.ranfeng.adranfengsdk.ad.BannerAd
 | ------------ | ---- |
 | BannerAd(Context context, ViewGroup container) | 构造方法。参数说明：context（加载广告的上下文对象）、container（横幅广告展示容器）。|
 | BannerAd(Context context) | 构造方法，加载展示分离使用。参数说明：context（加载广告的上下文对象）。|
+| setExtData(String extData) | 扩展参数。参数说明：extData（可选扩展参数，使用请联系开发者）。|
 | setListener(BannerAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | release() | 释放广告。|
@@ -545,6 +547,7 @@ com.ranfeng.adranfengsdk.ad.NativeAd
 | ------------ | ---- |
 | NativeAd(Context context) | 构造方法。参数说明：context（加载广告的上下文对象）。|
 | setMute(boolean isMute) | 视频静音设置。参数说明：isMute（true：静音、false：不静音，默认：true）。|
+| setExtData(String extData) | 扩展参数。参数说明：extData（可选扩展参数，使用请联系开发者）。|
 | setListener(NativeAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | release() | 释放广告。|
@@ -714,6 +717,7 @@ com.ranfeng.adranfengsdk.ad.NativeExpressAd
 | ------------ | ---- |
 | NativeExpressAd(Context context, AdSize adSize) | 构造方法。参数说明：context（加载广告的上下文对象）、adSize（广告容器宽高）。|
 | setMute(boolean isMute) | 视频静音设置。参数说明：isMute（true：静音、false：不静音，默认：true）。|
+| setExtData(String extData) | 扩展参数。参数说明：extData（可选扩展参数，使用请联系开发者）。|
 | setListener(NativeExpressAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | release() | 释放广告。|
@@ -832,6 +836,7 @@ com.ranfeng.adranfengsdk.ad.InterstitialAd
 | ------------ | ---- |
 | InterstitialAd(Context context) | 构造方法。参数说明：context（加载广告的上下文对象）。|
 | setMute(boolean isMute) | 视频静音设置。参数说明：isMute（true：静音、false：不静音，默认：true）。|
+| setExtData(String extData) | 扩展参数。参数说明：extData（可选扩展参数，使用请联系开发者）。|
 | setListener(InterstitialAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | setSensorDisable(boolean isSensorDisable) | 是否禁用传感器。参数说明：isSensorDisable（true：禁用，false：启用，默认false）。|
@@ -943,6 +948,7 @@ com.ranfeng.adranfengsdk.ad.RewardAd
 | RewardAd(Context context) | 构造方法。参数说明：context（加载广告的上下文对象）。|
 | setMute(boolean isMute) | 视频静音设置。参数说明：isMute（true：静音、false：不静音，默认：true）。|
 | setSensorDisable(boolean isSensorDisable) | 是否禁用传感器。参数说明：isSensorDisable（true：禁用，false：启用，默认false）。|
+| setExtData(String extData) | 扩展参数。参数说明：extData（可选扩展参数，使用请联系开发者）。|
 | setListener(RewardAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
 | loadAd(String posId) | 请求广告。参数说明：posId（广告位ID）。|
 | release() | 释放广告。|
