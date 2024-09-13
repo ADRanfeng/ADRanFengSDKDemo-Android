@@ -1,4 +1,4 @@
-# RanFeng Android Sdk——接入文档 V2.2.5.4
+# RanFeng Android Sdk——接入文档 V2.2.5.5
 
 
 ## 1. 概述
@@ -93,7 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.2.5.4', ext: 'aar')
+    implementation(name: 'RanFengSDK-2.2.5.5', ext: 'aar')
 }
 ```
 
@@ -588,6 +588,8 @@ com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo
 | getAppInfo() | 获取六要素信息，返回AppInfo对象 |
 | registerCloseView(View ivClose) | 注册视图关闭事件。|
 | registerView(ViewGroup viewGroup, View... views) | 注册视图曝光和点击事件。参数说明：viewGroup（曝光检测视图）、views（广告可被点击视图）。|
+| getMaterialInfo() | 获取额外创意信息 |
+| onShake() | 触发摇一摇交互跳转行为 |
 
 com.ranfeng.adranfengsdk.ad.bean.AppInfo
 
@@ -601,6 +603,27 @@ com.ranfeng.adranfengsdk.ad.bean.AppInfo
 | getPermissionsInfo() | 权限详情。|
 | getPrivacyUrl() | 隐私地址。|
 | getDescriptionUrl() | 功能地址。|
+
+com.ranfeng.adranfengsdk.ad.bean.RFMaterialInfo
+
+| 方法名         | 介绍 |
+| ------------ | ---- |
+| getCreativeId() | 创意ID。|
+| getAdId() | 广告ID|
+| getRequestId() | 请求ID。|
+| getTrade() | 行业|
+| getBrand() | 品牌|
+| getTitle() | 素材标题|
+| getDesc() | 描述|
+| getImageUrl() | 图片url|
+| getVideoUrl() | 视频url|
+| getLandingPageUrl() | 落地页url|
+| getDeepLinkUrl() | deepLink地址|
+| getDownloadUrl() | 应用下载地址|
+| getAppInfo() | 应用信息|
+| getImgW() | 图片宽|
+| getImgH() | 图片高|
+
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
