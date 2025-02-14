@@ -52,6 +52,10 @@ dependencies {
     implementation 'com.scwang.smartrefresh:SmartRefreshLayout:1.1.2'
 
     //ADRanFengSDK依赖
+<<<<<<< HEAD
     implementation(name: 'RanFengSDK-2.2.9.1', ext: 'aar')
+=======
+    implementation(name: 'RanFengSDK-2.2.5.6', ext: 'aar')
+>>>>>>> c7a39b0ca3bf20eead4aff29e05c063d5e060375
 
 }
