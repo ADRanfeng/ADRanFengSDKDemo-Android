@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 # RanFeng Android Sdk——接入文档 V2.2.9.1
-=======
-# RanFeng Android Sdk——接入文档 V2.2.5.6
->>>>>>> c7a39b0ca3bf20eead4aff29e05c063d5e060375
 
 
 ## 1. 概述
@@ -97,11 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-<<<<<<< HEAD
     implementation(name: 'RanFengSDK-2.2.9.1', ext: 'aar')
-=======
-    implementation(name: 'RanFengSDK-2.2.5.6', ext: 'aar')
->>>>>>> c7a39b0ca3bf20eead4aff29e05c063d5e060375
 }
 ```
 
