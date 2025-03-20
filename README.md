@@ -1,4 +1,4 @@
-# RanFeng Android Sdk——接入文档 V2.2.9.2
+# RanFeng Android Sdk——接入文档 V2.2.9.3
 
 
 ## 1. 概述
@@ -93,7 +93,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.2.9.2', ext: 'aar')
+    implementation(name: 'RanFengSDK-2.2.9.3', ext: 'aar')
 }
 ```
 
@@ -330,6 +330,16 @@ com.ranfeng.adranfengsdk.config.CustomController
 | getMacAddress() | 当isCanUseWifiState=false时，可传入Mac地址信息，然峰使用您传入的Mac地址信息。|
 | getDevOaid() | 开发者可以传入oaid ，若不传或为空值，则不使用oaid信息。|
 | getDevVaid() | 开发者可以传入vaid ，若不传或为空值，则不使用oaid信息。|
+| isCanReadAppList() | 是否允许读取安装列表。（true：允许，false：不允许，默认true） |
+| getInstalledPackages() | 开发者可以传入安装列表 |
+| isCanUseLocation() | 是否允许使用定位。（true：允许，false：不允许，默认true） |
+| isCanUseIPAddress() | 是否允许使用IP地址。（true：允许，false：不允许，默认true） |
+| isCanUsePhoneState() | 是否允许SDK主动使用手机硬件参数，如：imei。（true：允许，false：不允许，默认true） |
+| isCanUseMacAddress() | 是否允许SDK主动使用mac地址。（true：允许，false：不允许，默认true） |
+| isCanUseWifiState() | 是否允许读取wifi状态。（true：允许，false：不允许，默认true） |
+| isCanUseAndroidId() | 是否允许获取AndroidId。（true：允许，false：不允许，默认true） |
+| isCanUseNetworkState() | 是否允许获取网络状态。（true：允许，false：不允许，默认true） |
+| isCanUseImsi() | 是否允许获取imsi。（true：允许，false：不允许，默认true） |
 
 
 #### 6.1.2 初始化接入示例
