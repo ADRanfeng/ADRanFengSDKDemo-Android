@@ -260,7 +260,7 @@ ADRanFengSDK.getInstance().init(this, new InitConfig.Builder()
         }
 
         /**
-         * 开发者可以传入vaid ，若不传或为空值，则不使用oaid信息
+         * 开发者可以传入vaid ，若不传或为空值，则不使用vaid信息
          * @return vaid
          */
         @Override
