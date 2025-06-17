@@ -17,7 +17,7 @@
     public static <fields>;
 }
 
-# ADRanFengSDK混淆
+# InnoAdsSDK混淆
 -keep class com.ranfeng.adranfengsdk.**{ *; }
 -keep class adranfengsdk.ranfeng.com.** { *; }
 -keep interface adranfengsdk.ranfeng.com.** { *; }

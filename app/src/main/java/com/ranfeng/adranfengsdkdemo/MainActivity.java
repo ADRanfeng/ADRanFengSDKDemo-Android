@@ -11,7 +11,7 @@ import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 
-import com.ranfeng.adranfengsdk.ADRanFengSDK;
+import com.ranfeng.adranfengsdk.InnoAdsSDK;
 import com.ranfeng.adranfengsdk.ad.error.Error;
 import com.ranfeng.adranfengsdk.config.CustomController;
 import com.ranfeng.adranfengsdk.config.InitConfig;
@@ -48,10 +48,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * 初始化JgAds广告
+     * 初始化广告
      */
     private void initAd() {
-        ADRanFengSDK.getInstance().init(this, new InitConfig.Builder()
+        InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
                 .appId(DemoConstant.APP_ID)
                 // 是否开启Debug，开启会有详细的日志信息打印
                 // 注意上线后请置为false
@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
                 .isCanUsePhoneState(true)
                 .setCustomController(new CustomController() {
                     /**
-                     * 当isCanUsePhoneState=false时，可传入imei信息，天目使用您传入的imei信息
+                     * 当isCanUsePhoneState=false时，可传入imei信息，SDK使用您传入的imei信息
                      * @return imei信息
                      */
                     @Override
@@ -71,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     /**
-                     * 当isCanUsePhoneState=false时，可传入AndroidId信息，天目使用您传入的AndroidId信息
+                     * 当isCanUsePhoneState=false时，可传入AndroidId信息，SDK使用您传入的AndroidId信息
                      * @return androidid信息
                      */
                     @Override
@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     /**
-                     * 当isCanUseLocation=false时，可传入地理位置信息，天目使用您传入的地理位置信息
+                     * 当isCanUseLocation=false时，可传入地理位置信息，SDK使用您传入的地理位置信息
                      * @return 地理位置参数LocationProvider
                      */
                     @Override
@@ -89,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     /**
-                     * 当isCanUseWifiState=false时，可传入Mac地址信息，天目使用您传入的Mac地址信息
+                     * 当isCanUseWifiState=false时，可传入Mac地址信息，SDK使用您传入的Mac地址信息
                      * @return Mac地址
                      */
                     @Override

@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.ranfeng.adranfengsdk.ADRanFengSDK;
+import com.ranfeng.adranfengsdk.InnoAdsSDK;
 import com.ranfeng.adranfengsdk.ad.BidLossNotice;
 import com.ranfeng.adranfengsdk.ad.NativeAd;
 import com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo;
@@ -160,7 +160,7 @@ public class NativeBidAdActivity extends AppCompatActivity {
             } else {
                 ImageView imageView = new ImageView(flMaterialContainer.getContext());
                 ViewGroup.LayoutParams imageViewLayoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-                ADRanFengSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
+                InnoAdsSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 imageView.setLayoutParams(imageViewLayoutParams);
                 MyViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);

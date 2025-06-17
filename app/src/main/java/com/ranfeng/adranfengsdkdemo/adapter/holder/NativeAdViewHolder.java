@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.ranfeng.adranfengsdk.ADRanFengSDK;
+import com.ranfeng.adranfengsdk.InnoAdsSDK;
 import com.ranfeng.adranfengsdk.ad.bean.NativeAdInfo;
 import com.ranfeng.adranfengsdk.ad.listener.NativeVideoAdListener;
 import com.ranfeng.adranfengsdk.ad.model.INativeVideoAd;
@@ -53,7 +53,7 @@ public class NativeAdViewHolder extends RecyclerView.ViewHolder {
                 ImageView imageView = new ImageView(flMaterialContainer.getContext());
                 ViewGroup.LayoutParams imageViewLayoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
                 // 获取图片并展示
-                ADRanFengSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
+                InnoAdsSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 imageView.setLayoutParams(imageViewLayoutParams);
                 MyViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);

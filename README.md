@@ -81,7 +81,7 @@ allprojects {
 
 
 
-#### 5.1.2 添加ADRanFengSDK
+#### 5.1.2 添加InnoAdsSDK
 
 将广告所需要的依赖集成进去
 
@@ -92,8 +92,8 @@ dependencies {
     implementation 'com.android.support:support-v4:28.0.0'
     implementation 'com.android.support:design:28.0.0'
 
-    // ADRanFengSDK广告SDK
-    implementation(name: 'RanFengSDK-2.2.9.4', ext: 'aar')
+    // InnoAdsSDK广告SDK
+    implementation(name: 'InnoAdsSDK-2.2.9.5', ext: 'aar')
 }
 ```
 
@@ -180,13 +180,13 @@ ndk {
 ### 5.5 隐私信息控制开关
 
 
-**为了保证您的App顺利通过检测，结合当前监管关注重点，我们可以将ADRanFengSDK的初始化放在用户同意隐私政策之后。**
+**为了保证您的App顺利通过检测，结合当前监管关注重点，我们可以将InnoAdsSDK的初始化放在用户同意隐私政策之后。**
 
 **如合规有更高要求，可以使用以下方法进行控制，但会严重降低广告收益，可根据实际需求进行设置，或联系我发运营人员获取建议。**
-同时ADRanFengSDK初始化时开放以下接口，确保mac，imei等设备标识不被读取：
+同时InnoAdsSDK初始化时开放以下接口，确保mac，imei等设备标识不被读取：
 
 ```java
-ADRanFengSDK.getInstance().init(this, new InitConfig.Builder()
+InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
     ...
     //【慎改】是否同意隐私政策，将禁用一切设备信息读起严重影响收益
     .agreePrivacyStrategy(true)
@@ -211,7 +211,7 @@ OAID集成并不繁琐，可参考OAID官网进行集成[链接](http://www.msa-
 - 可选参数设置，配合隐私信息控制开关一起使用
 
 ```java
-ADRanFengSDK.getInstance().init(this, new InitConfig.Builder()
+InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
     ...
     .setCustomController(new CustomController() {
         /**
@@ -276,7 +276,7 @@ ADRanFengSDK.getInstance().init(this, new InitConfig.Builder()
 
 ```java
 // 设置个性化广告，true：开启、false：关闭
-ADRanFengSDK.setPersonalizedAds(boolean enablePersonalized);
+InnoAdsSDK.setPersonalizedAds(boolean enablePersonalized);
 ```
 
 
@@ -289,9 +289,9 @@ ADRanFengSDK.setPersonalizedAds(boolean enablePersonalized);
 在Application或Activity中进行SDK的初始化(详情请参考Demo)
 
 #### 6.1.1 初始化主要 API
-**ADRanFengSDK**
+**InnoAdsSDK**
 
-com.ranfeng.adranfengsdk.ADRanFengSDK
+com.ranfeng.adranfengsdk.InnoAdsSDK
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
@@ -345,7 +345,7 @@ com.ranfeng.adranfengsdk.config.CustomController
 #### 6.1.2 初始化接入示例
 ```java
 // 初始化RanFeng广告SDK
-ADRanFengSDK.getInstance().init(this, new InitConfig.Builder()
+InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
     // 设置AppId，必须的
     .appId(String appId)
     // 是否开启Debug，开启会有详细的日志信息打印
@@ -683,7 +683,7 @@ nativeAd.setListener(new NativeAdListener() {
                 ImageView imageView = new ImageView(flMaterialContainer.getContext());
                 ViewGroup.LayoutParams imageViewLayoutParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
                 // 获取图片并展示
-                ADRanFengSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
+                InnoAdsSDK.getInstance().getImageLoader().loadImage(imageView.getContext(), nativeAdInfo.getImageUrl(), imageView);
                 imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 imageView.setLayoutParams(imageViewLayoutParams);
                 ViewUtil.addAdViewToAdContainer(flMaterialContainer, imageView);

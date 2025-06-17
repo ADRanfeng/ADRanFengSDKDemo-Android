@@ -34,5 +34,5 @@
 #### 3、传给广告sdk。
 
 ```java
-ADRanFengSDK.setAuthoritiesPath("xxx.xxx.xxx.fileprovider");
+InnoAdsSDK.setAuthoritiesPath("xxx.xxx.xxx.fileprovider");
 ```
