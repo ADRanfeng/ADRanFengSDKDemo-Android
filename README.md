@@ -1,10 +1,10 @@
-# RanFeng Android Sdk——接入文档 V2.2.9.4
+# InnoAdsSDK Android Sdk——接入文档 V2.2.9.5
 
 
 ## 1. 概述
 ### 1.1 概述
 
-尊敬的开发者朋友，欢迎您使用然峰广告SDK。通过本文档，您可以快速完成广告SDK的集成。
+尊敬的开发者朋友，欢迎您使用易量跃动广告SDK。通过本文档，您可以快速完成广告SDK的集成。
 
 **注意：本SDK仅支持中国大陆地区**；如需发布到Google Play，请勿引入本SDK及相关依赖文件。
 
@@ -215,7 +215,7 @@ InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
     ...
     .setCustomController(new CustomController() {
         /**
-         * 当isCanUsePhoneState=false时，可传入imei信息，然峰使用您传入的imei信息
+         * 当isCanUsePhoneState=false时，可传入imei信息，易量跃动使用您传入的imei信息
          * @return imei信息
          */
         @Override
@@ -224,7 +224,7 @@ InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
         }
 
         /**
-         * 当isCanUsePhoneState=false时，可传入AndroidId信息，然峰使用您传入的AndroidId信息
+         * 当isCanUsePhoneState=false时，可传入AndroidId信息，易量跃动使用您传入的AndroidId信息
          * @return androidid信息
          */
         @Override
@@ -233,7 +233,7 @@ InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
         }
 
         /**
-         * 当isCanUseLocation=false时，可传入地理位置信息，然峰使用您传入的地理位置信息
+         * 当isCanUseLocation=false时，可传入地理位置信息，易量跃动使用您传入的地理位置信息
          * @return 地理位置参数LocationProvider
          */
         @Override
@@ -242,7 +242,7 @@ InnoAdsSDK.getInstance().init(this, new InitConfig.Builder()
         }
 
         /**
-         * 当isCanUseWifiState=false时，可传入Mac地址信息，然峰使用您传入的Mac地址信息
+         * 当isCanUseWifiState=false时，可传入Mac地址信息，易量跃动使用您传入的Mac地址信息
          * @return Mac地址
          */
         @Override
@@ -324,10 +324,10 @@ com.ranfeng.adranfengsdk.config.CustomController
 
 | 方法名         | 介绍 |
 | ------------ | ---- |
-| getDevImei() | 当isCanUsePhoneState=false时，可传入imei信息，然峰使用您传入的imei信息。|
-| getAndroidId() | 当isCanUsePhoneState=false时，可传入AndroidId信息，然峰使用您传入的AndroidId信息。|
-| getLocation() | 当isCanUseLocation=false时，可传入地理位置信息，然峰使用您传入的地理位置信息。|
-| getMacAddress() | 当isCanUseWifiState=false时，可传入Mac地址信息，然峰使用您传入的Mac地址信息。|
+| getDevImei() | 当isCanUsePhoneState=false时，可传入imei信息，易量跃动使用您传入的imei信息。|
+| getAndroidId() | 当isCanUsePhoneState=false时，可传入AndroidId信息，易量跃动使用您传入的AndroidId信息。|
+| getLocation() | 当isCanUseLocation=false时，可传入地理位置信息，易量跃动使用您传入的地理位置信息。|
+| getMacAddress() | 当isCanUseWifiState=false时，可传入Mac地址信息，易量跃动使用您传入的Mac地址信息。|
 | getDevOaid() | 开发者可以传入oaid ，若不传或为空值，则不使用oaid信息。|
 | getDevVaid() | 开发者可以传入vaid ，若不传或为空值，则不使用oaid信息。|
 | isCanReadAppList() | 是否允许读取安装列表。（true：允许，false：不允许，默认true） |
