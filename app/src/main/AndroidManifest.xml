@@ -36,8 +36,11 @@
 
         <activity android:name="com.ranfeng.adranfengsdkdemo.ad.SplashAdActivity"
             android:theme="@style/splash">
-
         </activity>
+
+        <activity android:name="com.ranfeng.adranfengsdkdemo.ad.TextAdActivity"
+            android:exported="false"/>
+
         <activity android:name="com.ranfeng.adranfengsdkdemo.MainActivity"
             android:launchMode="singleTask">
 

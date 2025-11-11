@@ -1,4 +1,4 @@
-# InnoAdsSDK Android Sdk——接入文档 V3.0.1.2
+# InnoAdsSDK Android Sdk——接入文档 V3.0.1.4
 
 
 ## 1. 概述
@@ -45,6 +45,11 @@
     <td><a href="#ad_reward">激励视频广告</a></td>
     <td>将短视频融入到APP场景当中，用户观看短视频广告后可以给予一些应用内奖励</td>
     <td>常出现在游戏的复活、任务等位置，或者网服类APP的一些增值服务场景</td>
+  </tr>
+  <tr>
+    <td><a href="#ad_suspend">创新广告</a></td>
+    <td>分为多种样式，包括纯图、文字链、文字垂直、文字头像等样式</td>
+    <td>最大程度利用App的布局样式，在不打扰用户使用过程的同时，将高价值流量进行变现。</td>
   </tr>
 </table>
 
@@ -93,7 +98,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // InnoAdsSDK广告SDK
-    implementation(name: 'InnoAdsSDK-3.0.1.2', ext: 'aar')
+    implementation(name: 'InnoAdsSDK-3.0.1.4', ext: 'aar')
 }
 ```
 
@@ -1075,8 +1080,131 @@ rewardAd.loadAd(String posId);
 > [激励视频广告示例详情](https://github.com/ADRanfeng/ADRanFengSDKDemo-Android/blob/master/app/src/main/java/com/ranfeng/adranfengsdkdemo/ad/RewardAdActivity.java)
 
 
+### <a name="ad_suspend">6.8 创新广告示例</a>
 
-### 6.8 备注
+创新广告建议放置在 **RelativeLayout中**。
+
+#### 6.8.1 创新广告主要 API
+
+**SuspendAd**
+
+com.ranfeng.adranfengsdk.ad.SuspendAd
+
+| 方法名         | 介绍 |
+| ------------ | ---- |
+| SuspendAd(Context context, ViewGroup container) | 构造方法。参数说明：context（当前页面上下文对象）、container（展示广告视图的父容器）。|
+| setAutoRefresh(long seconds) | 设置自刷新时间间隔。参数说明：seconds（其他取值范围为[10,3600]，单位秒）。|
+| setListener(SuspendAdListener listener) | 设置广告相关状态。参数说明：listener（广告状态监听器）。|
+| setAdSize(AdSize adSize) | (已废弃)设置广告图片宽高。参数说明：adSize（广告宽高，单位：px）。|
+| setTextAutoScroll(boolean isAutoScroll) | 设置文字是否自动滚动。参数说明：isAutoScroll true 是自动滚动。|
+| setHideBackground(boolean isHideBackground) | 设置背景是否显示。参数说明：isHideBackground。|
+| setBackgroundColor(String colorString) | 设置自定义背景颜色。参数说明：colorString 示例：#d1d1d1。|
+| setStyle(int style) | 设置广告广告样式。参数说明：Config.CreativeStyle.PIC 非标广告、Config.CreativeStyle.TEXT 文字链广告(单行)、Config.CreativeStyle.TEXT_VERTICAL 文字链广告(换行)、、Config.CreativeStyle.TEXT_AVATAR 头像广告。默认：Config.CreativeStyle.PIC|
+| loadAd(String posId) | 请求广告并展示。参数说明：posId（广告位ID）。|
+| pause() | 暂停广告自刷新，请根据页面生命周期调用。|
+| resume() | 恢复广告自刷新，请根据页面生命周期调用。|
+| release() | 释放广告。|
+
+**AdSize**
+
+com.ranfeng.adranfengsdk.ad.entity.AdSize
+
+| 方法名         | 介绍 |
+| ------------ | ---- |
+| AdSize(int width, int height) | 设置视图宽高。参数说明：adSize（设置整个广告视图预期宽高，单位为px）。|
+
+**SuspendAdListener**
+
+com.ranfeng.adranfengsdk.ad.listener.SuspendAdListener
+
+| 方法名         | 介绍 |
+| ------------ | ---- |
+| onAdReceive(SuspendAdInfo adInfo) | 广告加载成功回调。|
+| onAdExpose(SuspendAdInfo adInfo) | 广告展示回调。|
+| onAdClick(SuspendAdInfo adInfo) | 广告点击回调。|
+| onAdClose(SuspendAdInfo adInfo) | 广告关闭回调，开发者需要在此回调中对广告父视图进行隐藏或移除子视图，并对广告对象进行释放，避免自刷新逻辑持续进行|
+| onAdFailed(Error error) | 广告失败回调。参数说明：error（广告错误信息）。|
+
+#### 6.8.2 创新广告加载并展示
+
+```java
+// 创建创新广告实例，第一个是context上下文对象，第二个参数是广告容器（请保证容器不会拦截点击、触摸等事件）
+SuspendAd suspendAd = new SuspendAd(Context context, ViewGroup container);
+  SuspendAd.setStyle(Config.CreativeStyle.PIC);
+  // 文字自动滚动
+  SuspendAd.setTextAutoScroll(isAutoScroll);
+  // 是否显示背景
+  SuspendAd.setHideBackground(isHideBackground);
+  // 自定义背景色
+  SuspendAd.setBackgroundColor(colorString);
+ //设置自动刷新时间
+  SuspendAd.setAutoRefresh(autoRefreshInterval);
+// 设置创新广告监听
+suspendAd.setListener(new SuspendAdListener() {
+    @Override
+    public void onAdReceive(SuspendAdInfo adInfo) {
+        // 广告获取成功回调...
+    }
+
+    @Override
+    public void onAdExpose(SuspendAdInfo adInfo) {
+        // 广告展示回调，有展示回调不一定是有效曝光，如网络等情况导致上报失败
+    }
+
+    @Override
+    public void onAdClick(SuspendAdInfo adInfo) {
+        // 广告点击回调，有点击回调不一定是有效点击，如网络等情况导致上报失败
+    }
+
+    @Override
+    public void onAdClose(SuspendAdInfo adInfo) {
+        // 广告关闭回调，开发者需要在此回调中对广告父视图进行隐藏或移除子视图，
+        // 并对广告对象进行释放，避免自刷新逻辑持续进行
+        if (suspendAd != null) {
+        suspendAd.release();
+        suspendAd = null;
+        }
+   	}
+
+    @Override
+    public void onAdFailed(Error error) {
+        // 广告获取失败回调...
+    }
+});
+
+// 加载创新广告，参数为广告位ID，同一个对象只有一次loadAd有效
+suspendAd.loadAd(String posId);
+
+//页面声明周期方法
+@Override
+protected void onResume() {
+        super.onResume();
+        if (mSuspensionAd != null) {
+        mSuspensionAd.resume();
+        }
+        }
+
+@Override
+protected void onPause() {
+        super.onPause();
+        if (mSuspensionAd != null) {
+        mSuspensionAd.pause();
+        }
+        }
+
+private void releaseAd() {
+        if (mSuspensionAd != null) {
+        mSuspensionAd.release();
+        mSuspensionAd = null;
+        }
+        }
+
+```
+
+> [创新广告示例详情](https://github.com/ADRanfeng/ADRanFengSDKDemo-Android/blob/master/app/src/main/java/com/ranfeng/adranfengsdkdemo/ad/TextAdActivity.java)
+
+
+### 6.9 备注
 
 具体的接入代码和流程，请参考Demo
 

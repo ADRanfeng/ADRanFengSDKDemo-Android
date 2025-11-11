@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#EDEDED"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <android.support.v4.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="200dp"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <FrameLayout
+                    android:id="@+id/flContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+            </LinearLayout>
+
+            <RadioGroup
+                android:id="@+id/btnAdStyle"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:background="#ffffff">
+
+                <RadioButton
+                    android:text="纯图"
+                    android:id="@+id/btnPic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <RadioButton
+                    android:text="文字"
+                    android:id="@+id/btnText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <RadioButton
+                    android:text="文字垂直"
+                    android:id="@+id/btnTextVertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <RadioButton
+                    android:text="文字头像"
+                    android:id="@+id/btnTextAvatar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+            </RadioGroup>
+
+            <com.ranfeng.adranfengsdkdemo.widget.SwitchView
+                android:id="@+id/svTextAutoScroll"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                app:text="允许文字滚动"/>
+
+            <com.ranfeng.adranfengsdkdemo.widget.SwitchView
+                android:id="@+id/svHideBackground"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                app:text="隐藏背景"/>
+
+            <com.ranfeng.adranfengsdkdemo.widget.SwitchView
+                android:id="@+id/svAutoLoadAd"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                app:text="打开页面立刻加载广告"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#ffffff"
+                android:layout_marginTop="1dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="自定义背景色："
+                    android:layout_marginLeft="15dp"/>
+
+                <EditText
+                    android:id="@+id/etColor"
+                    android:layout_width="100dp"
+                    android:layout_height="50dp"
+                    android:text="#d1d1d1"
+                    android:gravity="center"
+                    android:lines="1"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="格式：#d1d1d1"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#ffffff"
+                android:layout_marginTop="1dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="宽："
+                    android:lines="1"
+                    android:layout_marginLeft="15dp"/>
+
+                <EditText
+                    android:id="@+id/etWidth"
+                    android:layout_width="100dp"
+                    android:layout_height="50dp"
+                    android:text="0"
+                    android:inputType="number"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="单位：px，0：自适应"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#ffffff">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="高："
+                    android:lines="1"
+                    android:layout_marginLeft="15dp"/>
+
+                <EditText
+                    android:id="@+id/etHeight"
+                    android:layout_width="100dp"
+                    android:layout_height="50dp"
+                    android:text="0"
+                    android:inputType="number"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="单位：px，0：自适应"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/linear_suspend_act_head"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="#ffffff"
+                android:layout_alignParentTop="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="自刷新时长"
+                    android:layout_marginLeft="15dp"/>
+
+                <EditText
+                    android:id="@+id/etRefreshTime"
+                    android:layout_width="100dp"
+                    android:layout_height="50dp"
+                    android:text="10"
+                    android:inputType="number"
+                    android:gravity="center"/>
+
+                <Button
+                    android:id="@+id/btnLoadAd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="加载广告"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </android.support.v4.widget.NestedScrollView>
+
+</LinearLayout>

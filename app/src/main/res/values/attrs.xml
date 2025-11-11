@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SwitchView">
+        <attr name="text" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="DescribeView">
+        <attr name="title" format="string" />
+        <attr name="describe" format="string" />
+    </declare-styleable>
+</resources>

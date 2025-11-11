@@ -25,6 +25,7 @@ import com.ranfeng.adranfengsdkdemo.ad.NativeBidExpressAdActivity;
 import com.ranfeng.adranfengsdkdemo.ad.NativeExpressAdActivity;
 import com.ranfeng.adranfengsdkdemo.ad.RewardAdActivity;
 import com.ranfeng.adranfengsdkdemo.ad.SplashAdActivity;
+import com.ranfeng.adranfengsdkdemo.ad.TextAdActivity;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
 
 import java.util.ArrayList;
@@ -206,6 +207,12 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, RewardAdActivity.class));
+            }
+        });
+        findViewById(R.id.tvSuspend).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, TextAdActivity.class));
             }
         });
     }
