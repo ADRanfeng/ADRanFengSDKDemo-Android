@@ -15,6 +15,7 @@ import com.ranfeng.adranfengsdkdemo.R;
 import com.ranfeng.adranfengsdkdemo.adapter.BaseNativeAdAdapter;
 import com.ranfeng.adranfengsdkdemo.adapter.NativeAdAdapter;
 import com.ranfeng.adranfengsdkdemo.constant.DemoConstant;
+import com.ranfeng.adranfengsdkdemo.utils.MaterialInfUtil;
 import com.ranfeng.adranfengsdkdemo.widget.MySmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
@@ -66,6 +67,7 @@ public class NativeAdActivity extends AppCompatActivity implements OnRefreshLoad
                     Log.d(DemoConstant.TAG, "onAdReceive " + adInfos.get(i).toString());
                     int index = i * 5;
                     NativeAdInfo nativeAdInfo = adInfos.get(i);
+                    MaterialInfUtil.print(nativeAdInfo.getMaterialInfo());
                     if (index >= tempDataList.size()) {
                         tempDataList.add(nativeAdInfo);
                     } else {

@@ -1,4 +1,4 @@
-# InnoAdsSDK Android Sdk——接入文档 V3.0.5.1
+# InnoAdsSDK Android Sdk——接入文档 V3.0.5.2
 
 
 ## 1. 概述
@@ -98,7 +98,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // InnoAdsSDK广告SDK
-    implementation(name: 'InnoAdsSDK-3.0.5.1', ext: 'aar')
+    implementation(name: 'InnoAdsSDK-3.0.5.2', ext: 'aar')
 }
 ```
 
@@ -619,25 +619,40 @@ com.ranfeng.adranfengsdk.ad.bean.AppInfo
 | getPrivacyUrl() | 隐私地址。|
 | getDescriptionUrl() | 功能地址。|
 
-com.ranfeng.adranfengsdk.ad.bean.RFMaterialInfo
+com.ranfeng.adranfengsdk.ad.bean.MaterialInfo
 
-| 方法名         | 介绍 |
-| ------------ | ---- |
-| getCreativeId() | 创意ID。|
-| getAdId() | 广告ID|
-| getRequestId() | 请求ID。|
-| getTrade() | 行业|
-| getBrand() | 品牌|
-| getTitle() | 素材标题|
-| getDesc() | 描述|
-| getImageUrl() | 图片url|
-| getVideoUrl() | 视频url|
-| getLandingPageUrl() | 落地页url|
-| getDeepLinkUrl() | deepLink地址|
-| getDownloadUrl() | 应用下载地址|
-| getAppInfo() | 应用信息|
-| getImgW() | 图片宽|
-| getImgH() | 图片高|
+| 方法名         | 对象 | 介绍 |
+| ------------ | ---- | ---- |
+| getCreativeId() | String| 创意ID|
+| getAdId() | String| 广告ID|
+| getRequestId() | String| 请求ID|
+| getTrade() | String| 行业|
+| getBrand() | String| 品牌|
+| getTitle() | String| 素材标题|
+| getDesc() | String| 描述|
+| getImage() | Image| 图片|
+| getVideo() | Video| 视频|
+| getLandingPageUrl() | 落地页url| 落地页url|
+| getDeepLinkUrl() | deepLink地址| deepLink地址|
+| getDownloadUrl() | 应用下载地址| 应用下载地址|
+| getAppInfo() | AppInfo| 应用信息|
+
+com.ranfeng.adranfengsdk.ad.bean.Image
+
+| 方法名         | 对象 | 介绍 |
+| ------------ | ---- | ---- |
+| getUrl() | String| 图片地址|
+| getWidth() | int| 图片宽|
+| getHeight() | int| 图片高|
+
+com.ranfeng.adranfengsdk.ad.bean.Video
+
+| 方法名         | 对象 | 介绍 |
+| ------------ | ---- | ---- |
+| getUrl() | String| 视频地址|
+| getWidth() | int| 视频宽|
+| getHeight() | int| 视频高|
+| getDuration() | int| 视频时长|
 
 
 | 方法名         | 介绍 |
