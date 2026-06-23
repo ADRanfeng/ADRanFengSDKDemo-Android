@@ -1,4 +1,4 @@
-# InnoAdsSDK Android Sdk——接入文档 V3.0.5.12
+# InnoAdsSDK Android Sdk——接入文档 V3.1.1.1
 
 
 ## 1. 概述
@@ -98,7 +98,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // InnoAdsSDK广告SDK
-    implementation(name: 'InnoAdsSDK-3.0.5.12', ext: 'aar')
+    implementation(name: 'innoads-3.1.1.1', ext: 'aar')
 }
 ```
 
@@ -395,6 +395,8 @@ com.ranfeng.adranfengsdk.ad.listener.SplashAdListener
 | ------------ | ---- |
 | onAdTick(long millisUntilFinished) | 广告倒计时剩余时长回调。参数说明：millisUntilFinished（剩余时间，单位：秒））。|
 | onAdReceive(SplashAdInfo adInfo) | 广告加载成功回调。|
+| onRenderSuccess(SplashAdInfo adInfo) | （V3.1.1.1新增）广告渲染成功回调（素材渲染成功，非真正展示）。|
+| onRenderFailed(SplashAdInfo adInfo, int code, String msg) | （V3.1.1.1新增）广告渲染失败回调。参数说明：adInfo（广告对象）、code（错误码）、msg（错误原因）|
 | onAdExpose(SplashAdInfo adInfo) | 广告展示回调。|
 | onAdClick(SplashAdInfo adInfo) | 广告点击回调。|
 | onAdSkip(SplashAdInfo adInfo) | 广告跳过回调，用户点击跳过按钮时触发。|
@@ -413,6 +415,7 @@ com.ranfeng.adranfengsdk.ad.bean.SplashAdInfo
 | getBidFloor() | 获取底价（ecpm），单位：分。|
 | isOvertime() | 广告是否超时（广告需要在10分钟内展示）。|
 | getSplashAdView() | 获取广告视图。|
+| getAdView() | （V3.1.1.1新增）获取广告视图。|
 | render() | 渲染广告，请在上述方法最后调用。|
 
 #### 6.2.2 开屏广告接入示例
@@ -434,6 +437,16 @@ splashAd.setListener(new SplashAdListener() {
         flContainer.addView(view);
         // 渲染广告，一定要最后调用
         splashAdInfo.render();
+    }
+
+    @Override
+    public void onRenderSuccess(SplashAdInfo splashAdInfo) {
+        // 广告渲染成功回调
+    }
+    
+    @Override
+    public void onRenderFailed(SplashAdInfo splashAdInfo, int code, String msg) {
+        // 广告渲染失败回调，可在此处进入应用首页
     }
 
     @Override
@@ -809,6 +822,7 @@ com.ranfeng.adranfengsdk.ad.bean.NativeExpressAdInfo
 | getBidFloor() | 获取底价（ecpm），单位：分。|
 | isOvertime() | 广告是否超时（广告需要在10分钟内展示）。|
 | getNativeExpressAdView() | 获取广告视图。|
+| getAdView() | （V3.1.1.1新增）获取广告视图。|
 | render() | 渲染广告，请在上述方法最后调用。|
 
 **NativeVideoAdListener**
@@ -840,7 +854,7 @@ nativeExpressAd.setListener(new NativeExpressAdListener() {
         NativeExpressAdInfo nativeExpressAdInfo = nativeExpressAdInfos.get(0);
         if (nativeExpressAdInfo != null) {
             // 获取广告视图
-            View view = nativeExpressAdInfo.getNativeExpressAdView();
+            View view = nativeExpressAdInfo.getAdView();
             // 将广告视图添加到容器中
             ((ViewGroup) itemView).addView(view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             // 渲染广告，一定要最后调用
@@ -926,6 +940,7 @@ com.ranfeng.adranfengsdk.ad.bean.InterstitialAdInfo
 | getBidFloor() | 获取底价（ecpm），单位：分。|
 | isOvertime() | 广告是否超时（广告需要在10分钟内展示）。|
 | showInterstitial(Activity activity) | 展示广告。参数说明：activity（需要展示插屏的页面）。|
+| showAd(Activity activity) | （V3.1.1.1新增）展示广告。参数说明：activity（需要展示插屏的页面）。|
 
 #### 6.6.2 插屏广告接入示例
 ```java
@@ -935,7 +950,7 @@ interstitialAd.setListener(new InterstitialAdListener() {
     public void onAdReceive(InterstitialAdInfo interstitialAdInfo) {
         // 广告获取成功回调
         if (interstitialAdInfo != null) {
-            interstitialAdInfo.showInterstitial(Activity activity);
+            interstitialAdInfo.showAd(Activity activity);
         }
     }
 
@@ -1035,6 +1050,7 @@ com.ranfeng.adranfengsdk.ad.bean.RewardAdInfo
 | getBidFloor() | 获取底价（ecpm），单位：分。|
 | isOvertime() | 广告是否超时（广告需要在10分钟内展示）。|
 | showRewardAd(Activity activity) | 展示广告。参数说明：activity（需要展示激励视频的页面）。|
+| showAd(Activity activity) | （V3.1.1.1新增）展示广告。参数说明：activity（需要展示激励视频的页面）。|
 
 #### 6.7.2 激励视频广告接入示例
 ```java
@@ -1044,7 +1060,7 @@ rewardAd.setListener(new RewardAdListener() {
     public void onAdReceive(RewardAdInfo rewardAdInfo) {
         // 广告获取成功回调
         if (rewardAdInfo != null) {
-            rewardAdInfo.showRewardAd(Activity activity);
+            rewardAdInfo.showAd(Activity activity);
         }
     }
 

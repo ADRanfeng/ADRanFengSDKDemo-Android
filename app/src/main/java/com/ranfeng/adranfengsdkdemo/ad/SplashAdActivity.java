@@ -127,6 +127,17 @@ public class SplashAdActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onRenderSuccess(SplashAdInfo splashAdInfo) {
+                Log.d(DemoConstant.TAG,"onRenderSuccess");
+            }
+
+            @Override
+            public void onRenderFailed(SplashAdInfo splashAdInfo, int code, String msg) {
+                Log.d(DemoConstant.TAG,"onRenderFailed code : " + code + ", msg : " + msg);
+                toMain();
+            }
+
+            @Override
             public void onAdReceive(SplashAdInfo adInfo) {
                 ToastUtil.toast("广告获取");
                 if (adPosition.equals(DemoConstant.SPLASH_BID_ID)) {
@@ -195,7 +206,7 @@ public class SplashAdActivity extends AppCompatActivity {
             ToastUtil.toast("广告展示");
             llSplashContainer.setVisibility(View.VISIBLE);
             flContainer.removeAllViews();
-            flContainer.addView(splashAdInfo.getSplashAdView());
+            flContainer.addView(splashAdInfo.getAdView());
             splashAdInfo.render();
         }
     }

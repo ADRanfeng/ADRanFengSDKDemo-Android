@@ -52,6 +52,6 @@ dependencies {
     implementation 'com.scwang.smartrefresh:SmartRefreshLayout:1.1.2'
 
     //InnoAdsSDK依赖
-    implementation(name: 'InnoAdsSDK-3.0.5.12', ext: 'aar')
+    implementation(name: 'innoads-3.1.1.1', ext: 'aar')
 
 }

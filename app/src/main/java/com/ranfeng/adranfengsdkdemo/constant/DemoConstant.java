@@ -2,7 +2,7 @@ package com.ranfeng.adranfengsdkdemo.constant;
 
 
 public class DemoConstant {
-    public static String TAG = "ADRanFengLog";
+    public static String TAG = "InnoAdsDemoLog";
 
     /**
      * 正式环境

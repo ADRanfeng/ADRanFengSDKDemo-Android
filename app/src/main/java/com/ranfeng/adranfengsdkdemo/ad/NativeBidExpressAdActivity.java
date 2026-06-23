@@ -144,7 +144,7 @@ public class NativeBidExpressAdActivity extends AppCompatActivity {
         if (nativeExpressAdInfo != null) {
             flContainer.setVisibility(View.VISIBLE);
             ToastUtil.toast("广告展示");
-            View nativeView = nativeExpressAdInfo.getNativeExpressAdView();
+            View nativeView = nativeExpressAdInfo.getAdView();
             MyViewUtil.addAdViewToAdContainer(flContainer, nativeView);
             nativeExpressAdInfo.render();
         }

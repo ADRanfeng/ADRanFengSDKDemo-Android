@@ -21,7 +21,7 @@ public class NativeExpressAdViewHolder extends RecyclerView.ViewHolder {
 
     public void setData(NativeExpressAdInfo nativeExpressAdInfo) {
         if (nativeExpressAdInfo != null) {
-            View view = nativeExpressAdInfo.getNativeExpressAdView();
+            View view = nativeExpressAdInfo.getAdView();
             MyViewUtil.addAdViewToAdContainer(((ViewGroup) itemView), view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             nativeExpressAdInfo.render();
         }

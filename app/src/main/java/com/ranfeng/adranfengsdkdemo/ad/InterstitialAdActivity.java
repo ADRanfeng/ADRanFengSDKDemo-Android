@@ -186,7 +186,7 @@ public class InterstitialAdActivity extends AppCompatActivity {
     private void showAd() {
         if (interstitialAdInfo != null) {
             ToastUtil.toast("广告展示");
-            interstitialAdInfo.showInterstitial(InterstitialAdActivity.this);
+            interstitialAdInfo.showAd(InterstitialAdActivity.this);
         }
     }
 

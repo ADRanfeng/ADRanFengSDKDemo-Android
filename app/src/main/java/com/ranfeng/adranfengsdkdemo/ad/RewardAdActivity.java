@@ -188,7 +188,7 @@ public class RewardAdActivity extends AppCompatActivity {
     private void showAd() {
         if (rewardAdInfo != null) {
             ToastUtil.toast("广告展示");
-            rewardAdInfo.showRewardAd(RewardAdActivity.this);
+            rewardAdInfo.showAd(RewardAdActivity.this);
         }
     }
 
