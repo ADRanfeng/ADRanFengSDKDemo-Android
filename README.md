@@ -1,4 +1,4 @@
-# InnoAdsSDK Android Sdk——接入文档 V3.1.1.1
+# InnoAdsSDK Android Sdk——接入文档 V3.1.1.2
 
 
 ## 1. 概述
@@ -98,7 +98,7 @@ dependencies {
     implementation 'com.android.support:design:28.0.0'
 
     // InnoAdsSDK广告SDK
-    implementation(name: 'innoads-3.1.1.1', ext: 'aar')
+    implementation(name: 'innoads-3.1.1.2', ext: 'aar')
 }
 ```
 
