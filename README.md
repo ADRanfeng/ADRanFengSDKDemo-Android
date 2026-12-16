@@ -1,5 +1,21 @@
 # InnoAdsSDK Android Sdk——接入文档 V3.1.1.2
 
+```
+SDK名称: 易量跃动 Ads SDK
+开发者: 西安赛点聚量网络科技有限公司
+更新日期: 2026-12-16
+功能介绍: 天目Ads SDK是一款全面的 APP 广告变现解决方案，支持多种广告格式，包括横幅、插屏和视频广告。它具有精准和详细的数据分析功能，帮助开发者优化广告投放和提升收益。
+```
+
+[SDK 下载地址](https://github.com/ADRanfeng/ADRanFengSDKDemo-Android/archive/refs/heads/master.zip)
+
+[查看接入文档](https://github.com/ADRanfeng/ADRanFengSDKDemo-Android)
+
+[隐私政策](https://adssp.innoads.cn/doc/protocol_doc/03innoad_sdk_sprivacy_policy_20260309MK.html)
+
+[合规指引](https://adssp.innoads.cn/doc/protocol_doc/02sdk_developer_usage_compliance_specifications_20260306MK.html)
+
+[第三方产品和服务提供者管理规则及公约](https://adssp.innoads.cn/doc/protocol_doc/06rules_and_agreements20260304.html)
 
 ## 1. 概述
 ### 1.1 概述
